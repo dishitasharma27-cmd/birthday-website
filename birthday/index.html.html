@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Birthday Surprise 🎉</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body{
+  margin:0;
+  font-family:'Comic Sans MS',cursive;
+  overflow:hidden;
+  color:black;
+}
+.page{
+  display:none;
+  width:100vw;
+  height:100vh;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  background-size:cover;
+}
+.page.active{display:flex}
+
+#p1{background:linear-gradient(135deg,#ffb6c1,#ffe4e9);}
+#p2{background:linear-gradient(135deg,#ffd1dc,#ffe4f2);}
+#p3{background:linear-gradient(135deg,#ff9ecb,#ffc0d6);}
+#p4{background:linear-gradient(135deg,#ffb3c6,#ffe0f0);}
+
+#typing{
+  font-size:2.6em;
+  border-right:3px solid black;
+  padding-right:6px;
+  white-space:nowrap;
+  animation:blink 1s infinite;
+}
+@keyframes blink{50%{border-color:transparent}}
+
+.startBtn{
+  margin-top:25px;
+  padding:14px 30px;
+  font-size:18px;
+  border:none;
+  border-radius:30px;
+  background:#ff69b4;
+  cursor:pointer;
+}
+
+#balloonWrap{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  position:relative;
+  margin-top:20px;
+}
+
+.balloon{
+  width:160px;
+  height:200px;
+  border-radius:50%;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:3em;
+  cursor:pointer;
+  animation:float 3s infinite ease-in-out;
+}
+@keyframes float{50%{transform:translateY(-20px)}}
+
+.string{
+  width:2px;
+  height:80px;
+  background:black;
+}
+
+#cakeContainer{
+  display:flex;
+  align-items:flex-start;
+  gap:30px;
+}
+#cakeContainer h1{margin:0}
+
+#cake{
+  width:260px;
+  height:160px;
+  background:#ff69b4;
+  border-radius:30px;
+  position:relative;
+  cursor:pointer;
+}
+
+.candle{
+  width:10px;
+  height:45px;
+  background:white;
+  position:absolute;
+  border-radius:4px;
+}
+.flame{
+  width:14px;
+  height:18px;
+  background:radial-gradient(circle,yellow,orange,red);
+  border-radius:50%;
+  position:absolute;
+  top:-18px;
+  left:-2px;
+  animation:flicker .15s infinite alternate;
+}
+@keyframes flicker{to{transform:scale(1.3)}}
+
+.card{
+  background:#fff0f5;
+  padding:25px;
+  border-radius:25px;
+  width:85%;
+  max-width:380px;
+  text-align:center;
+  font-size:18px;
+}
+.card a{
+  color:#ff1493;
+  font-weight:bold;
+  word-break:break-all;
+}
+</style>
+</head>
+
+<body>
+
+<!-- SLIDE 1 -->
+<div class="page active" id="p1">
+  <div id="typing"></div>
+  <button class="startBtn">Tap to Start 🎊</button>
+</div>
+
+<!-- SLIDE 2 -->
+<div class="page" id="p2">
+  <h1>24 Already?? 🎈</h1>
+  <div id="balloonWrap"></div>
+</div>
+
+<!-- SLIDE 3 -->
+<div class="page" id="p3">
+  <div id="cakeContainer">
+    <h1>Make a wish hehe 🎂</h1>
+    <div id="cake"></div>
+  </div>
+</div>
+
+<!-- SLIDE 4 -->
+<div class="page" id="p4">
+  <div class="card">
+    <p>
+      <strong>
+        HAPPYYY BIRTHDAYYYYY HARSHIEIEIEIEIEEEE 💖✨  
+        <br><br>
+        Click on the link below
+      </strong>
+    </p>
+    <br>
+    <a href="https://drive.google.com/file/d/1Ff_iyHrRCJKxJIn9Nw6I7dPL6Ihm0C9G/view?usp=drivesdk" target="_blank">
+      🎥 Open Birthday Video
+    </a>
+  </div>
+</div>
+
+<!-- AUDIO -->
+<audio id="party" src="https://www.soundjay.com/human/cheering-01.mp3"></audio>
+<audio id="popSound" src="https://www.soundjay.com/button/sounds/button-16.mp3"></audio>
+<audio id="appearSound" src="https://www.soundjay.com/button/sounds/button-3.mp3"></audio>
+<audio id="bgSound" src="https://www.soundjay.com/button/sounds/button-4.mp3" loop></audio>
+
+<script>
+window.onload = function(){
+
+const typing = document.getElementById("typing");
+const text = "Happy Birthday Girly Pop 💖";
+let i=0;
+(function type(){
+  if(i<text.length){
+    typing.textContent+=text[i++];
+    setTimeout(type,90);
+  }
+})();
+
+const pages=document.querySelectorAll(".page");
+function show(id){
+  pages.forEach(p=>p.classList.remove("active"));
+  document.getElementById(id).classList.add("active");
+}
+
+document.querySelector(".startBtn").onclick=()=>{
+  document.getElementById("party").play();
+  document.getElementById("bgSound").play();
+  show("p2");
+  requestAnimationFrame(()=>requestAnimationFrame(()=>createBalloon(1)));
+};
+
+const colors=[
+"#ff0000","#ff7f00","#ffff00","#00ff00","#00ffff","#0000ff",
+"#8b00ff","#ff1493","#ff4500","#32cd32","#1e90ff","#ffd700",
+"#00fa9a","#dc143c","#00bfff","#7fff00","#ff69b4","#ff6347",
+"#40e0d0","#adff2f","#ff00ff","#ffa500","#00ced1","#ff1493"
+];
+let count=1;
+const wrap=document.getElementById("balloonWrap");
+
+function createBalloon(num){
+wrap.innerHTML="";
+const holder=document.createElement("div");
+holder.style.position="relative";
+holder.style.display="flex";
+holder.style.flexDirection="column";
+holder.style.alignItems="center";
+
+const balloon=document.createElement("div");
+balloon.className="balloon";
+balloon.style.background=colors[num-1];
+balloon.textContent=num;
+
+const string=document.createElement("div");
+string.className="string";
+
+holder.append(balloon,string);
+wrap.appendChild(holder);
+document.getElementById("appearSound").play();
+
+balloon.onclick=()=>{
+document.getElementById("popSound").play();
+balloon.style.display="none";
+string.style.display="none";
+
+for(let k=0;k<25;k++){
+const p=document.createElement("div");
+p.style.position="absolute";
+p.style.width="6px";
+p.style.height="6px";
+p.style.background=colors[Math.floor(Math.random()*colors.length)];
+p.style.borderRadius="50%";
+p.style.left="80px";
+p.style.top="100px";
+holder.appendChild(p);
+const a=Math.random()*2*Math.PI;
+const d=Math.random()*120+40;
+p.animate([
+{transform:"translate(0,0)",opacity:1},
+{transform:`translate(${Math.cos(a)*d}px,${Math.sin(a)*d}px)`,opacity:0}
+],{duration:900});
+setTimeout(()=>p.remove(),900);
+}
+
+setTimeout(()=>{
+count++;
+if(count>24){show("p3");}
+else{createBalloon(count);}
+},600);
+};
+}
+
+const cake=document.getElementById("cake");
+for(let c=0;c<24;c++){
+const cd=document.createElement("div");
+cd.className="candle";
+cd.style.left=(c%12)*20+20+"px";
+cd.style.top=c<12?"-45px":"-70px";
+const fl=document.createElement("div");
+fl.className="flame";
+cd.appendChild(fl);
+cake.appendChild(cd);
+}
+cake.onclick=()=>show("p4");
+}
+</script>
+
+</body>
+</html>
